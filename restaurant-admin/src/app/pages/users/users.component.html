@@ -1,0 +1,89 @@
+<!-- ====== User Management Header + Toggle ====== -->
+<div class="users-container">
+  <div class="table-header">
+    <button class="toggle-table-btn" type="button" (click)="showTable = !showTable">
+      {{ showTable ? 'Hide Users Table' : 'Show Users Table' }}
+    </button>
+    <h2>USER MANAGEMENT</h2>
+  </div>
+</div>
+
+<div class="users-container table-container" *ngIf="showTable">
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Full Name</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Active</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of users; trackBy: trackByUserId">
+        <td>{{ user.id }}</td>
+
+        <!-- Full Name -->
+        <td *ngIf="!editingUser || editingUser.id !== user.id">{{ user.fullName }}</td>
+        <td *ngIf="editingUser && editingUser.id === user.id">
+          <input type="text" [(ngModel)]="editingUser.fullName" />
+        </td>
+
+        <!-- Email -->
+        <td *ngIf="!editingUser || editingUser.id !== user.id">{{ user.email }}</td>
+        <td *ngIf="editingUser && editingUser.id === user.id">
+          <input type="email" [(ngModel)]="editingUser.email" />
+        </td>
+
+        <!-- Role -->
+        <td *ngIf="!editingUser || editingUser.id !== user.id">
+          {{ getRoleName(user.roleId) }}
+        </td>
+        <td *ngIf="editingUser && editingUser.id === user.id">
+          <select [(ngModel)]="editingUser.roleId">
+            <option *ngFor="let role of activeRoles" [value]="role.id">{{ role.name }}</option>
+          </select>
+        </td>
+
+        <!-- Active -->
+        <td *ngIf="!editingUser || editingUser.id !== user.id">
+          <span [class.active]="user.isActive" [class.inactive]="!user.isActive">
+            {{ user.isActive ? 'Yes' : 'No' }}
+          </span>
+        </td>
+        <td *ngIf="editingUser && editingUser.id === user.id">
+          <select [(ngModel)]="editingUser.isActive">
+            <option [ngValue]="true">Yes</option>
+            <option [ngValue]="false">No</option>
+          </select>
+        </td>
+
+        <!-- Actions -->
+        <td>
+          <button [hidden]="editingUser && editingUser.id === user.id" (click)="editUser(user)">Edit</button>
+          <button [hidden]="!editingUser || editingUser.id !== user.id" (click)="updateUser()">Save</button>
+          <button [hidden]="!editingUser || editingUser.id !== user.id" (click)="cancelEdit()">Cancel</button>
+          <button class="delete-btn" (click)="deleteUser(user.id!)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ====== Add New User ====== -->
+<div class="users-container">
+  <h2>Add New User</h2>
+  <form #userForm="ngForm" (ngSubmit)="addUser(userForm)">
+    <input type="text" placeholder="Full Name" [(ngModel)]="newUser.fullName" name="fullName" required />
+    <input type="email" placeholder="Email" [(ngModel)]="newUser.email" name="email" required />
+    <input type="password" placeholder="Password" [(ngModel)]="newUser.password" name="password" required />
+    
+    <!-- 🔹 Dropdown يوضح فقط Roles مفعلة -->
+    <select [(ngModel)]="newUser.roleId" name="roleId">
+      <option *ngFor="let role of activeRoles" [value]="role.id">{{ role.name }}</option>
+    </select>
+    
+    <button type="submit">Add User</button>
+  </form>
+</div>

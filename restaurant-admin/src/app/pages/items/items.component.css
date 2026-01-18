@@ -1,0 +1,202 @@
+
+.items-container {
+    max-width: 1000px;
+    margin: 20px auto;
+    font-family: Arial, sans-serif;
+    color: yellow;
+}
+
+
+.items-container h2 {
+    text-align: center;
+    color: yellow;
+    margin-bottom: 20px;
+}
+
+
+.top-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-start;
+    margin-bottom: 15px;
+}
+
+.toggle-table-btn,
+.add-btn {
+    background-color: rgba(255, 255, 0, 0.85);
+    color: black;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+}
+
+.toggle-table-btn:hover,
+.add-btn:hover {
+    background-color: rgba(255, 255, 0, 1);
+}
+
+
+.items-table-box {
+    background-color: rgba(0,0,0,0.6);
+    padding: 15px;
+    border-radius: 10px;
+    overflow-x: auto;
+}
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead th {
+    background-color: yellow;
+    color: black;
+    padding: 10px;
+    border: 1px solid #fff;
+    text-align: center;
+}
+
+tbody td {
+    background-color: rgba(0,0,0,0.3);
+    color: white;
+    padding: 8px;
+    border: 1px solid rgba(255,255,255,0.3);
+    text-align: center;
+    vertical-align: middle;
+}
+
+tbody tr:hover td {
+    background-color: rgba(255,255,255,0.1);
+}
+
+
+tbody img {
+    max-height: 60px;
+    object-fit: cover;
+    border-radius: 5px;
+    display: block;
+    margin: 0 auto;
+}
+
+
+.actions-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+}
+
+.actions-column .edit-btn {
+    background-color: rgba(255, 255, 0, 0.85);
+    color: black;
+    width: 80px;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+}
+
+.actions-column .edit-btn:hover {
+    background-color: rgba(255, 255, 0, 1);
+}
+
+.actions-column .delete-btn {
+    background-color: rgba(255, 0, 0, 0.85);
+    color: white;
+    width: 80px;
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+}
+
+.actions-column .delete-btn:hover {
+    background-color: rgba(255, 0, 0, 1);
+}
+
+
+.add-item-box {
+    background-color: rgba(0,0,0,0.6);
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.add-item-box h3 {
+    margin-top: 0;
+    color: yellow;
+    margin-bottom: 12px;
+}
+
+.add-item-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+
+input, select {
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid rgba(255,255,255,0.5);
+    outline: none;
+    color: black;
+}
+
+input:focus, select:focus {
+    border-color: yellow;
+}
+
+
+.form-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.add-item-box button[type="submit"] {
+    background-color: rgba(255,255,0,0.85);
+    color: black;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+}
+
+.add-item-box button[type="submit"]:hover {
+    background-color: rgba(255,255,0,1);
+}
+
+.add-item-box button[type="button"] {
+    background-color: rgba(255,0,0,0.85);
+    color: white;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+}
+
+.add-item-box button[type="button"]:hover {
+    background-color: rgba(255,0,0,1);
+}
+.form-label {
+    color: yellow;
+    font-weight: bold;
+    margin-top: 8px;
+    margin-bottom: 4px;
+}
+
+.checkbox-label {
+    color: yellow;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}

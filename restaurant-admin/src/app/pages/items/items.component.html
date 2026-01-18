@@ -1,0 +1,97 @@
+<div class="items-container">
+  <h2>Items Management</h2>
+
+  <div class="top-buttons">
+    <button class="toggle-table-btn" (click)="toggleTable()">
+      {{ tableVisible ? 'Hide Items Table' : 'Show Items Table' }}
+    </button>
+    <button class="add-btn" (click)="scrollToAddBox()">
+      Add Item
+    </button>
+  </div>
+
+ 
+  <div *ngIf="tableVisible" class="items-table-box">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Description</th>
+          <th>Price</th>
+          <th>Category</th>
+          <th>Status</th>
+          <th>Images</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let item of items; trackBy: trackById">
+          <td>{{ item.nameEn }} / {{ item.nameAr }}</td>
+          <td>{{ item.descriptionEn }} / {{ item.descriptionAr }}</td>
+          <td>{{ item.price }} JD</td>
+          <td>{{ item.categoryName }}</td>
+          <td>{{ item.isAvailable ? 'Available' : 'Not Available' }}</td>
+          <td>
+            <img *ngFor="let img of item.imageUrls" [src]="baseUrl + img" />
+          </td>
+          <td class="actions-column">
+            <button class="edit-btn" (click)="editItem(item)">Edit</button>
+            <button class="delete-btn" (click)="deleteItem(item.id)">Delete</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+ 
+  <div class="add-item-box" #addBox>
+    <h3>{{ editingItem ? 'Edit Item' : 'Add Item' }}</h3>
+
+    <form [formGroup]="addItemForm" (ngSubmit)="saveItem()" enctype="multipart/form-data">
+
+      <label class="form-label">Name (English)</label>
+      <input formControlName="nameEn" placeholder="Enter name in English" />
+    
+      <label class="form-label">Name (Arabic)</label>
+      <input formControlName="nameAr" placeholder="Enter name in Arabic" />
+    
+      <label class="form-label">Description (English)</label>
+      <input formControlName="descriptionEn" placeholder="Enter description in English" />
+    
+      <label class="form-label">Description (Arabic)</label>
+      <input formControlName="descriptionAr" placeholder="Enter description in Arabic" />
+    
+      <label class="form-label">Price</label>
+      <input formControlName="price" type="number" placeholder="Enter price" />
+    
+      <label class="form-label">Category ID</label>
+      <input formControlName="categoryId" type="number" placeholder="Enter category id" />
+    
+      <label class="checkbox-label">
+        <input formControlName="isMeal" type="checkbox" />
+        Is Meal
+      </label>
+    
+      <label class="checkbox-label">
+        <input formControlName="isAvailable" type="checkbox" />
+        Is Available
+      </label>
+    
+      <label class="form-label">Item Images</label>
+      <input type="file" (change)="onFilesSelected($event)" multiple />
+    
+      <div class="form-buttons">
+        <button type="submit">
+          {{ editingItem ? 'Save Changes' : 'Add Item' }}
+        </button>
+    
+        <button type="button" *ngIf="editingItem" (click)="cancelEdit()">
+          Cancel
+        </button>
+      </div>
+    
+    </form>
+    
+  </div>
+</div>

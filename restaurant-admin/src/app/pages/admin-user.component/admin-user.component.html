@@ -1,0 +1,62 @@
+<div class="container">
+
+  <div class="header-actions">
+    <h2 class="page-title">Admin Management</h2>
+    <div class="actions">
+      <button (click)="toggleAdmins()">{{ showAdmins ? 'Hide Admins' : 'Show Admins' }}</button>
+      <button (click)="toggleForm()">{{ showForm ? 'Close Form' : 'Add Admin' }}</button>
+    </div>
+  </div>
+
+  <div class="admin-table" *ngIf="showAdmins">
+    <h2>Admins List</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Full Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let admin of admins; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ admin.fullName }}</td>
+          <td>{{ admin.email }}</td>
+          <td>{{ admin.role.name }}</td>
+          <td>{{ admin.isActive ? 'Active' : 'Disabled' }}</td>
+          <td>
+            <button class="action-btn delete" (click)="deleteAdmin(admin)">Delete</button>
+            <button *ngIf="!admin.isActive" class="action-btn toggle" (click)="enableAdmin(admin)">Enable</button>
+            <button *ngIf="admin.isActive" class="action-btn toggle" (click)="disableAdmin(admin)">Disable</button>
+          </td>
+        </tr>
+      </tbody>
+      
+    </table>
+  </div>
+
+  <div class="admin-form" *ngIf="showForm">
+    <h3>Create New Admin</h3>
+    <form [formGroup]="adminForm" (ngSubmit)="createAdmin()">
+      <div>
+        <label>Full Name</label>
+        <input formControlName="fullName" type="text">
+      </div>
+      <div>
+        <label>Email</label>
+        <input formControlName="email" type="email">
+      </div>
+      <div>
+        <label>Password</label>
+        <input formControlName="password" type="password">
+      </div>
+      <button type="submit" [disabled]="adminForm.invalid">Create Admin</button>
+      <div class="error" *ngIf="errorMessage">{{ errorMessage }}</div>
+    </form>
+  </div>
+
+</div>

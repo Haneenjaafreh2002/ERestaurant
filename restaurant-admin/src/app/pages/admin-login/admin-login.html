@@ -1,0 +1,48 @@
+
+<div class="login-bg"></div>
+
+
+<h1 class="app-title">Welcome to Velvet Plate</h1>
+
+
+<div class="login-card">
+  <h2 class="welcome">LoginAdmin</h2>
+  <p class="subtitle"></p>
+
+  <form [formGroup]="loginForm" (ngSubmit)="login()">
+
+    
+    <div class="input-group email-group">
+      <i class="fa-solid fa-envelope input-icon"></i>
+      <input
+        type="email"
+        placeholder="Email"
+        formControlName="email"
+      />
+    </div>
+
+   
+    <div class="input-group password-group">
+      <i class="fa-solid fa-lock input-icon"></i>
+      <input
+        [type]="showPassword ? 'text' : 'password'"
+        placeholder="Password"
+        formControlName="password"
+      />
+      <i
+        class="fa-solid password-eye"
+        [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'"
+        (click)="togglePassword()"
+      ></i>
+    </div>
+
+  
+    <div class="error" *ngIf="errorMessage">{{ errorMessage }}</div>
+
+ 
+    <button type="submit" class="btn-main" [disabled]="loginForm.invalid">
+      Login
+    </button>
+
+  </form>
+</div>

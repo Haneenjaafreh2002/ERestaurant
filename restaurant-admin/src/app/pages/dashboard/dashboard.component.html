@@ -1,0 +1,64 @@
+<div class="menu-wrapper">
+  <div class="menu-box" (click)="toggleMenu()">
+    <div class="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+    <span class="menu-title">Dashboard</span>
+  </div>
+
+  <div class="menu-options" [class.show]="menuOpen">
+    <ul>
+      <li *ngFor="let item of menuItems" [hidden]="item.label === 'Dashboard'">
+        <a 
+          *ngIf="item.label !== 'Logout'" 
+          [routerLink]="item.link">{{ item.label }}</a>
+
+        <a *ngIf="item.label === 'Logout'" (click)="logout()">{{ item.label }}</a>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+<div *ngIf="dashboardData && !errorMessage" class="dashboard-container">
+  <h1>Welcome {{ dashboardData?.userName || (isSuperAdmin ? 'Super Admin' : 'Admin') }}!</h1>
+
+  <div class="stats">
+    <p><strong>Total Users:</strong> {{ dashboardData?.totalUsers }}</p>
+    <p><strong>Active Users:</strong> {{ dashboardData?.activeUsers }}</p>
+    <p><strong>Total Customers:</strong> {{ dashboardData?.totalCustomers }}</p>
+    <p><strong>Active Customers:</strong> {{ dashboardData?.activeCustomers }}</p>
+    <p><strong>Total Orders:</strong> {{ dashboardData?.totalOrders }}</p>
+  </div>
+
+  <div class="chart-container">
+    <canvas baseChart
+      [data]="barChartData"
+      [options]="barChartOptions"
+      chartType="bar">
+    </canvas>
+  </div>
+
+  <div *ngIf="isSuperAdmin && dashboardData?.recentOrders?.length" class="recent-orders">
+    <h2>Recent Orders (Super Admin)</h2>
+    <ul>
+      <li *ngFor="let order of dashboardData.recentOrders">
+        <span class="order-number">{{ order.orderNumber }}</span>
+        <span class="order-customer">{{ order.customerName }}</span>
+        <span class="order-status">{{ order.status }}</span>
+        <span class="order-price">${{ order.totalPrice }}</span>
+      </li>
+    </ul>
+  </div>
+
+  <div *ngIf="!isSuperAdmin && dashboardData?.recentAdminOrders?.length" class="recent-admin-orders">
+    <h2>Recent Admin Orders</h2>
+    <ul>
+      <li *ngFor="let order of dashboardData.recentAdminOrders">
+        <span class="order-number">{{ order.orderNumber }}</span>
+        <span class="order-price">${{ order.totalPrice }}</span>
+      </li>
+    </ul>
+  </div>
+</div>

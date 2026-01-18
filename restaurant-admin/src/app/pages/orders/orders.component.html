@@ -1,0 +1,44 @@
+<div class="container">
+
+ 
+  <h2 class="page-title">Customer Orders</h2>
+
+  <p *ngIf="loading">Loading orders...</p>
+
+  <table *ngIf="!loading && orders.length > 0" border="1" width="100%">
+    <tr>
+      <th>Order #</th>
+      <th>Customer ID</th>
+      <th>Status</th>
+      <th>Total</th>
+      <th>Delivery Type</th>
+      <th>Phone</th>
+      <th>Delivery Location</th>
+      <th>Actions</th>
+    </tr>
+
+    <tr *ngFor="let o of orders">
+      <td>{{ o.orderNumber }}</td>
+      <td>{{ o.customerId }}</td>
+      <td>{{ o.status }}</td>
+      <td>{{ o.totalPrice | currency }}</td>
+      <td>{{ o.deliveryType || '—' }}</td>
+      <td>{{ o.phoneNumber || '—' }}</td>
+      <td>{{ o.deliveryLocation || '—' }}</td>
+
+      <td>
+        <button (click)="changeStatus(o.id, 'Delivered')">
+          Delivered
+        </button>
+        <button (click)="deleteOrder(o.id)">
+          🗑
+        </button>
+      </td>
+    </tr>
+  </table>
+
+  <p *ngIf="!loading && orders.length === 0">
+    No orders found.
+  </p>
+
+</div>

@@ -1,0 +1,185 @@
+.container {
+    max-width: 900px;
+    margin: 20px auto;
+    font-family: Arial, sans-serif;
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    border-radius: 10px;
+    color: yellow;
+}
+
+.container h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+
+.button-row {
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.toggle-table-btn {
+    padding: 6px 12px;
+    font-weight: bold;
+    border: none;
+    border-radius: 5px;
+    background-color: rgba(255, 255, 0, 0.85);
+    cursor: pointer;
+    color: black;
+}
+
+.toggle-table-btn:hover {
+    background-color: rgba(255, 255, 0, 1);
+}
+
+.btn-success {
+    background-color: rgba(0, 200, 0, 0.8);
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+    padding: 6px 12px;
+}
+
+.btn-success:hover {
+    background-color: rgba(0, 200, 0, 1);
+}
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+thead th {
+    background-color: rgba(255, 255, 0, 0.85);
+    color: black;
+    padding: 10px;
+    border: 1px solid #fff;
+    text-align: center;
+}
+
+tbody td {
+    background-color: rgba(0, 0, 0, 0.3);
+    color: white;
+    padding: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    text-align: center;
+}
+
+tbody tr:hover td {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+
+img.rounded {
+    border-radius: 8px;
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+}
+
+
+button {
+    padding: 6px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    border: none;
+    font-weight: bold;
+ 
+    
+}
+.btn-primary {
+    margin-right: 4px;
+}
+
+button.btn-primary {
+    background-color: rgba(255, 255, 0, 0.8);
+    color: black;
+}
+
+button.btn-primary:hover {
+    background-color: rgba(255, 255, 0, 1);
+}
+
+button.btn-danger {
+    background-color: rgba(255, 0, 0, 0.85);
+    color: white;
+}
+
+button.btn-danger:hover {
+    background-color: rgba(255, 0, 0, 1);
+}
+
+
+span.text-success {
+    color: #00ff00;
+    font-weight: bold;
+}
+
+span.text-danger {
+    color: #ff4d4d;
+    font-weight: bold;
+}
+
+
+input, textarea {
+    width: 100%;
+    padding: 7px;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    background-color: rgba(255, 255, 255, 0.85);
+    color: black;
+    outline: none;
+}
+
+input:focus, textarea:focus {
+    border-color: yellow;
+}
+
+
+.card {
+    background-color: rgba(0, 0, 0, 0.8);
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 10px;
+    color: yellow;
+}
+
+
+.form-buttons {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+
+.status-toggle {
+    display: flex;
+    gap: 10px;
+}
+
+.status-badge {
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-weight: bold;
+    color: white;
+    transition: all 0.3s;
+}
+
+.status-badge.selected {
+    box-shadow: 0 0 4px 1px rgba(255, 255, 0, 0.8);
+    transform: scale(1.05);
+}
+
+.active-badge {
+    background-color: #28a745;
+}
+
+.inactive-badge {
+    background-color: #dc3545;
+}
