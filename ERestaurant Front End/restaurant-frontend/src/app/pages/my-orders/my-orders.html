@@ -1,0 +1,20 @@
+<div class="container">
+  <div class="orders-container">
+    <h2 class="page-title">My Orders</h2>
+
+    <div *ngIf="orders.length === 0">No orders found.</div>
+
+    <div class="order-card" *ngFor="let order of orders">
+      <p><strong>Order #: </strong>{{ order.orderNumber }}</p>
+      <p><strong>Status: </strong>{{ order.status }}</p>
+      <p><strong>Total: </strong>{{ order.totalPrice | currency }}</p>
+      <p><strong>Delivery Type: </strong>{{ order.deliveryType || '—' }}</p>
+      <p><strong>Delivery Location: </strong>{{ order.deliveryLocation || '—' }}</p>
+      <p><strong>Phone: </strong>{{ order.phoneNumber || '—' }}</p>
+      <p><strong>Delivery Date: </strong>{{ order.deliveryDate ? (order.deliveryDate | date:'short') : '—' }}</p>
+      <p><strong>Notes: </strong>{{ order.notes || '—' }}</p>
+
+      <button (click)="deleteOrder(order.id)">Delete</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,126 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+
+  .login-bg {
+    position: fixed;
+    inset: 0;
+    background: url("/images/1.png") center / cover no-repeat;
+    filter: brightness(0.45) blur(2px);
+    z-index: -1;
+  }
+  
+  
+  .login-card {
+    width: 360px;
+    padding: 30px;
+    background: rgba(0,0,0,0.6);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    color: #fff;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Bad Script', cursive;
+  }
+  
+ 
+  .welcome {
+    font-size: 36px;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  
+  .subtitle {
+    text-align: center;
+    margin-bottom: 30px;
+  }
+  
+
+  .input-group {
+    position: relative;
+    margin-bottom: 18px;
+  }
+  
+  .input-group input {
+    width: 100%;
+    padding: 14px 44px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 12px;
+    color: #fff;
+    font-size: 15px;
+    outline: none;
+  
+   
+    font-family: Arial, sans-serif;
+  }
+  
+
+  .input-group input::placeholder {
+    font-family: 'Bad Script', cursive;
+    color: rgba(255,255,255,0.7);
+  }
+  
+  .input-icon {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    transform: translateY(-50%);
+    color: rgba(255,255,255,0.6);
+    font-size: 16px;
+    pointer-events: none;
+  }
+  
+ 
+  .password-group input {
+    padding-right: 44px;
+  }
+  
+  .password-eye {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: rgba(255,255,255,0.6);
+  }
+  
+  .password-eye:hover {
+    color: orange;
+  }
+  
+ 
+  .btn-main {
+    width: 100%;
+    padding: 14px;
+    background: orange;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    color: #fff;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  
+  .btn-main:hover {
+    background: #ff8c00;
+  }
+  
+
+  .signup-text {
+    text-align: center;
+    margin-top: 20px;
+    font-size: 15px;
+  }
+  
+  .signup-text a {
+    color: orange;
+    text-decoration: none;
+  }
+  

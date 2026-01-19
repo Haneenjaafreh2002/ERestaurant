@@ -1,0 +1,58 @@
+.profile-box {
+  max-width: 420px;
+  margin: 100px auto;
+  padding: 35px;
+  border-radius: 18px;
+
+  
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
+
+  color: #fff;
+  text-align: center;
+}
+
+
+.profile-box h2 {
+  margin-bottom: 30px;
+  font-size: 28px;
+  font-weight: 600;
+  color: #ffb703;
+  letter-spacing: 1px;
+}
+
+
+.profile-box p {
+  font-size: 18px;
+  margin: 14px 0;
+  color: #f1f1f1;
+}
+
+.profile-box strong {
+  color: #cccccc;
+  font-weight: 500;
+}
+
+
+.profile-box button {
+  margin-top: 35px;
+  width: 100%;
+  padding: 14px;
+  font-size: 16px;
+  border: none;
+  border-radius: 12px;
+
+  background: linear-gradient(135deg, #ff3d3d, #d62828);
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.profile-box button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(214, 40, 40, 0.6);
+}

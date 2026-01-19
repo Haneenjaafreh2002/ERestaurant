@@ -1,0 +1,71 @@
+<div class="cart-page">
+
+  <h2 class="cart-title">🛒 Your Cart</h2>
+
+  <button class="back-menu-btn" (click)="goToMenu()">➕ Add More Items</button>
+
+  <div *ngIf="cart.length === 0" class="empty-cart">Your cart is empty</div>
+
+  <div *ngFor="let item of cart" class="cart-item">
+
+   
+    <div class="item-names">
+      <div class="item-name-en">{{ item.nameEn }}</div>
+      <div class="item-name-ar">{{ item.nameAr }}</div>
+    </div>
+
+    
+    <div class="item-actions">
+
+   
+      <div class="cart-quantity">
+        <button (click)="decrease(item)">−</button>
+        <span>{{ item.quantity }}</span>
+        <button (click)="increase(item)">+</button>
+      </div>
+
+
+      <div class="item-right">
+        <span class="item-total">{{ item.price * item.quantity }} JD</span>
+        <button class="delete-btn" (click)="remove(item.itemId)">Delete</button>
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <div *ngIf="cart.length > 0" class="cart-total">
+    <span>Total</span>
+    <strong>{{ total }} JD</strong>
+  </div>
+
+
+  <div *ngIf="cart.length > 0" class="checkout-box">
+
+    <h3>Delivery Method</h3>
+
+    <div class="delivery-options">
+      <label>
+        <input type="radio" name="deliveryType" value="Delivery" [(ngModel)]="deliveryType" /> 🚚 Home Delivery
+      </label>
+
+      <label>
+        <input type="radio" name="deliveryType" value="Pickup" [(ngModel)]="deliveryType" /> 🏃‍♀️ Pickup
+      </label>
+    </div>
+
+    <div *ngIf="deliveryType === 'Delivery'" class="delivery-form">
+      <input type="text" [(ngModel)]="address" placeholder="Enter your address" />
+      <input type="text" [(ngModel)]="phoneNumber" maxlength="10" placeholder="07xxxxxxxx" />
+    </div>
+
+    <div *ngIf="deliveryType === 'Pickup'" class="delivery-form">
+      <input type="text" [(ngModel)]="phoneNumber" placeholder="07xxxxxxxx" />
+    </div>
+
+    <button class="confirm-btn" [disabled]="!canConfirmOrder()" (click)="placeOrder()">Confirm Order</button>
+
+  </div>
+
+</div>

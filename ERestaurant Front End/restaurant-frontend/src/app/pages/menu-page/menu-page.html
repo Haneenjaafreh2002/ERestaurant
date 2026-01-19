@@ -1,0 +1,66 @@
+
+
+<button class="cart-btn" (click)="goToCart()">
+  🛒
+  <span class="cart-count" *ngIf="cartCount > 0">
+    {{ cartCount }}
+  </span>
+</button>
+
+<button class="back-float-btn" (click)="goBack()">
+  ❮
+</button>
+
+
+
+<div *ngIf="selectedCategoryName" class="category-title">
+  <span class="category-name">{{ selectedCategoryName }}</span>
+  <span class="fixed-word">ITEMS</span>
+</div>
+
+
+<div class="items-list" *ngIf="items.length > 0; else noItems">
+  <div class="item-box" *ngFor="let item of items">
+  
+   
+    <div class="item-img">
+      <img [src]="getImg(item)" alt="item">
+    </div>
+  
+
+    <div class="item-content">
+      <div class="item-row en">
+        <div class="item-name">{{ item.nameEn }}</div>
+        <div class="item-desc">{{ item.descriptionEn }}</div>
+      </div>
+      <div class="item-row ar">
+        <div class="item-name">{{ item.nameAr }}</div>
+        <div class="item-desc">{{ item.descriptionAr }}</div>
+      </div>
+    </div>
+  
+
+    <div class="item-actions">
+  
+   
+      <div class="item-price">{{ item.price }} JD</div>
+  
+     >
+      <div class="quantity-and-btn">
+        <div class="quantity-box">
+          <button (click)="decrease(item)">-</button>
+          <span>{{ item.quantity || 1 }}</span>
+          <button (click)="increase(item)">+</button>
+        </div>
+        <button class="add-btn" (click)="addToCart(item)">Add to Cart</button>
+      </div>
+  
+    </div>
+  
+  </div>
+  
+</div>
+
+<ng-template #noItems>
+  <p class="empty">No items in this category</p>
+</ng-template>

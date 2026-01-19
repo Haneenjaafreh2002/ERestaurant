@@ -1,0 +1,101 @@
+
+.container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #fff;
+}
+
+
+.page-title {
+  color: #ffc107;
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+
+.orders-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+
+.order-card {
+  background-color: rgba(255, 255, 255, 0.08); 
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+.order-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+
+.order-card p {
+  margin: 6px 0;
+  font-size: 1rem;
+}
+
+.order-card p strong {
+  color: #ffc107; 
+}
+
+.order-card p span {
+  color: #fff; 
+  font-weight: 500;
+}
+
+
+.order-card button {
+  margin-top: 12px;
+  padding: 8px 16px;
+  background-color: #ff4d4f; 
+  border: none;
+  border-radius: 8px;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.order-card button:hover {
+  background-color: #ff7875;
+  transform: translateY(-2px);
+}
+
+
+.orders-container {
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+@media (max-width: 600px) {
+  .order-card {
+    padding: 16px;
+  }
+
+  .page-title {
+    font-size: 24px;
+  }
+}
+.page-title {
+  text-align: center;      
+  color: #FFD700;          
+  font-size: 36px;        
+  font-weight: bold;        
+  margin: 20px 0;        
+  text-shadow: 1px 1px 2px #555; 
+}

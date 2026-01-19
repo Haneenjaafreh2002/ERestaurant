@@ -1,0 +1,59 @@
+<div class="login-bg"></div>
+
+<div class="login-card">
+  <h1 class="welcome">Welcome</h1>
+  <p class="subtitle">Become Part of Our Story</p>
+
+  <form (ngSubmit)="register()">
+
+ 
+    <div class="input-group">
+      <i class="fa-solid fa-user input-icon"></i>
+      <input
+        type="text"
+        placeholder="Full Name"
+        [(ngModel)]="aregister.fullName"
+        name="fullName"
+        required
+      />
+    </div>
+
+
+    <div class="input-group">
+      <i class="fa-solid fa-envelope input-icon"></i>
+      <input
+        type="email"
+        placeholder="Email"
+        [(ngModel)]="aregister.email"
+        name="email"
+        required
+      />
+    </div>
+
+ 
+    <div class="input-group password-group">
+      <i class="fa-solid fa-lock input-icon"></i>
+
+      <input
+        [type]="showPassword ? 'text' : 'password'"
+        placeholder="Password"
+        [(ngModel)]="aregister.password"
+        name="password"
+        required
+      />
+
+      <i
+        class="fa-solid password-eye"
+        [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'"
+        (click)="togglePassword()"
+      ></i>
+    </div>
+
+    <button type="submit" class="btn-main">Register</button>
+  </form>
+
+  <p class="signup-text">
+    Already have an account?
+    <a routerLink="/login">Login</a>
+  </p>
+</div>

@@ -1,0 +1,48 @@
+<div class="login-bg"></div>
+
+<div class="login-card">
+  <h1 class="welcome">Welcome Back</h1>
+  <p class="subtitle">Sign in to your account</p>
+
+  <form (ngSubmit)="login()">
+
+
+    <div class="input-group">
+      <i class="fa-solid fa-envelope input-icon"></i>
+      <input
+        type="email"
+        placeholder="Email"
+        [(ngModel)]="alogin.email"
+        name="email"
+        required
+      />
+    </div>
+
+ 
+    <div class="input-group password-group">
+      <i class="fa-solid fa-lock input-icon"></i>
+
+      <input
+        [type]="showPassword ? 'text' : 'password'"
+        placeholder="Password"
+        [(ngModel)]="alogin.password"
+        name="password"
+        required
+      />
+
+      <i
+        class="fa-solid password-eye"
+        [ngClass]="showPassword ? 'fa-eye-slash' : 'fa-eye'"
+        (click)="togglePassword()"
+      ></i>
+    </div>
+
+    <button type="submit" class="btn-main">Sign In</button>
+
+    <p class="signup-text">
+      Don’t have an account?
+      <a routerLink="/register">Sign Up</a>
+    </p>
+
+  </form>
+</div>

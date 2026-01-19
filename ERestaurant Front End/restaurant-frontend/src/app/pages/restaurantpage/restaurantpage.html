@@ -1,0 +1,156 @@
+
+<section class="hero" id="home">
+    <img src="/images/1.png" alt="Restaurant Hero" class="hero-image">
+    <div class="hero-buttons-top">
+
+     
+      <div class="hero-buttons-top" [class.shrink]="isShrunk">
+      <div class="brand-left">🍽️Velvet Plate</div>
+    
+ 
+      <div class="navbar-right">
+        <a (click)="scrollToAbout()" class="nav-link">About</a>
+        <a (click)="scrollToMenu()" class="nav-link">Menu</a>
+        <a (click)="scrollToContact()" class="nav-link">Contact</a>
+    
+        <a *ngIf="!auth.isLoggedIn()" routerLink="/login" class="nav-link">Sign In</a>
+        <a *ngIf="!auth.isLoggedIn()" routerLink="/register" class="nav-link">Sign Up</a>
+    
+        <a *ngIf="auth.isLoggedIn()" routerLink="/cart" class="nav-link">Cart</a>
+        <a *ngIf="auth.isLoggedIn()" routerLink="/my-orders" class="nav-link">My Orders</a>
+        <a *ngIf="auth.isLoggedIn()" routerLink="/profile" class="nav-link">
+          {{ auth.getUserName() || 'My Account' }}
+        </a>
+      </div>
+    
+    </div>
+  </div>
+
+
+    <div class="hero-content">
+      <p class="welcome-text">Welcome to</p>
+      <h1 class="restaurant-name">Velvet Plate</h1>
+      <p class="restaurant-tagline">Taste the Magic</p>
+    </div>
+  </section>
+
+  
+<section class="about-section" id="about">
+
+    
+    <div class="about-left">
+      <img src="/images/2.png" alt="Our Chef">
+    </div>
+  
+
+    <div class="about-right">
+        <h2 class="about-title">
+            <span class="about-word">About ...</span>
+            <span class="about-name">Velvet Plate</span>
+          </h2>
+          <p class="about-two-lines">
+            <span class="line1">At Velvet Plate, food is an art.</span>
+            <span class="line2">Every dish is crafted with passion and precision.</span>
+          </p>
+          <ul class="features-list">
+            <li>World-class professional chef</li>
+            <li>Signature gourmet cuisine</li>
+            <li>Premium quality ingredients</li>
+          </ul>
+    </div>
+  
+  </section>
+  <section class="menu-section" id="menu">
+    <div class="menu-container">
+  
+      <h2 class="menu-title">
+        
+        <span class="menu-name">Our Menu</span>
+      </h2>
+  
+      <p class="menu-subtitle">Taste the Magic of Velvet Plate</p>
+  
+     
+      <div class="menu-list">
+  
+        
+        <ng-container *ngIf="categories.length > 0; else noCategories">
+          <a *ngFor="let cat of categories"
+             [routerLink]="['/menu', cat.id]"
+             class="menu-link"
+             style="cursor:pointer">
+  
+            <div class="menu-box">
+              <img [src]="cat.imageUrl.startsWith('http') ? cat.imageUrl : environment.baseUrl + cat.imageUrl"
+                   alt="category">
+  
+              <div class="cat-text">
+                <div class="cat-row">
+                  <span class="cat-title en">{{ cat.nameEn }}</span>
+                  <span class="cat-desc en">{{ cat.descriptionEn }}</span>
+                </div>
+                <div class="cat-row">
+                  <span class="cat-title ar">{{ cat.nameAr }}</span>
+                  <span class="cat-desc ar">{{ cat.descriptionAr }}</span>
+                </div>
+              </div>
+            </div>
+          </a>
+        </ng-container>
+  
+  
+        <ng-template #noCategories>
+          <p class="empty">No active menu categories</p>
+        </ng-template>
+  
+      </div>
+    </div>
+  </section>
+  
+  
+  
+  
+  
+  
+  
+  
+  <section class="contact-section" id="contact">
+
+    <h2 class="section-title">Contact Us</h2>
+    <p class="section-subtitle">We’re Here to Serve You</p>
+  
+    <div class="contact-grid">
+  
+    
+      <a href="tel:+962793337956" class="contact-box">
+        <i class="fa fa-phone"></i>
+        <span>+962 79 333 7956</span>
+      </a>
+ 
+      <a
+        href="https://mail.google.com/mail/?view=cm&to=haneen.jaafreh41@gmail.com"
+        target="_blank"
+        class="contact-box"
+      >
+        <i class="fa fa-envelope"></i>
+        <span>haneen.jaafreh41@gmail.com</span>
+      </a>
+  
+  
+      <a
+        href="https://maps.google.com/maps?q=31.224449157714844,35.71742630004883"
+        target="_blank"
+        class="contact-box"
+      >
+        <i class="fa fa-map-marker"></i>
+        <span>Our Location</span>
+      </a>
+  
+    </div>
+  
+  </section>
+  
+  
+
+
+  
